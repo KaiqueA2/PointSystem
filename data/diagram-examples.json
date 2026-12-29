@@ -1,0 +1,48 @@
+{
+  "slide-5": {
+    "type": "flow",
+    "nodes": [
+      { "id": "acquisition", "label": "Aquisição" },
+      { "id": "location", "label": "Localização" },
+      { "id": "measurement", "label": "Medição" },
+      { "id": "judgement", "label": "Julgamento" },
+      { "id": "communication", "label": "Comunicação" }
+    ],
+    "edges": [
+      { "from": "acquisition", "to": "location" },
+      { "from": "location", "to": "measurement" },
+      { "from": "measurement", "to": "judgement" },
+      { "from": "judgement", "to": "communication" }
+    ]
+  },
+  "slide-6": {
+    "type": "architecture",
+    "nodes": [
+      { "id": "operator-a", "label": "Operador A" },
+      { "id": "operator-b", "label": "Operador B" },
+      { "id": "operator-c", "label": "Operador C" }
+    ],
+    "edges": [
+      { "from": "operator-a", "to": "operator-b" },
+      { "from": "operator-b", "to": "operator-c" }
+    ]
+  },
+  "slide-25": {
+    "type": "handshake",
+    "steps": ["READY", "TRIGGER", "BUSY", "RESULT_VALID", "ACK"]
+  },
+  "slide-28": {
+    "type": "architecture",
+    "nodes": [
+      { "id": "part-1", "label": "Parte 1 · Introdução" },
+      { "id": "part-2", "label": "Parte 2 · VisionMaster" },
+      { "id": "part-3", "label": "Parte 3 · SCMVS" },
+      { "id": "part-4", "label": "Parte 4 · Integração" }
+    ],
+    "edges": [
+      { "from": "part-1", "to": "part-2" },
+      { "from": "part-2", "to": "part-3" },
+      { "from": "part-3", "to": "part-4" }
+    ]
+  }
+}

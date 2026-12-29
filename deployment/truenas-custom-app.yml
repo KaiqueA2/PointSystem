@@ -1,0 +1,66 @@
+# PROPOSTA NÃO EXECUTADA
+# Tags locais; construa as imagens na mesma instância Docker antes de instalar.
+# Pull policy e compatibilidade de depends_on dependem de validação no SCALE 25.10.
+services:
+  frontend:
+    image: hikrobot-a2-frontend:0.1.0
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - internal
+
+  api:
+    image: hikrobot-a2-api:0.1.0
+    restart: unless-stopped
+    environment:
+      PORT: "3001"
+      DATABASE_URL: "postgresql://hikrobot:${POSTGRES_PASSWORD}@postgres:5432/hikrobot"
+      JWT_SECRET: "${JWT_SECRET}"
+      BOOTSTRAP_SECRET: "${BOOTSTRAP_SECRET}"
+      APP_ORIGIN: "${APP_ORIGIN}"
+      CERTIFICATE_DIR: "/var/lib/hikrobot/certificates"
+      NODE_ENV: "production"
+      COOKIE_SECURE: "${COOKIE_SECURE:-true}"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - /mnt/Data/TreinamentoHikrobot/certificates:/var/lib/hikrobot/certificates
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:3001/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+  postgres:
+    image: hikrobot-a2-postgres:16-0.1.0
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: "hikrobot"
+      POSTGRES_USER: "hikrobot"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    volumes:
+      - /mnt/Data/TreinamentoHikrobot/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "pg_isready -U hikrobot -d hikrobot"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - internal
+
+networks:
+  internal:
+    driver: bridge

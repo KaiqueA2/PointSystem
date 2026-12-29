@@ -1,0 +1,6 @@
+FROM postgres:16-alpine
+
+COPY sql/001_schema.sql /docker-entrypoint-initdb.d/001_schema.sql
+COPY sql/002_quiz_seed.sql /docker-entrypoint-initdb.d/002_quiz_seed.sql
+COPY sql/003_quiz_questions.sql /docker-entrypoint-initdb.d/003_quiz_questions.sql
+COPY sql/004_usernames_and_password_rotation.sql /docker-entrypoint-initdb.d/004_usernames_and_password_rotation.sql

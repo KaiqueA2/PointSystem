@@ -1,0 +1,1 @@
+export const content = { slide: 20, title: 'Imagem-base e Fixture', subtitle: 'Referência e compensação de posição', quiz: { question: 'Qual finalidade do Fixture?', options: [{ label: 'Acompanhar posição da peça', correct: true }, { label: 'Alterar câmera', correct: false }], correctIndex: 0 }, gate: { required: ['scmvs-20-fixture'] } };

@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1f3a" />
+    <title>Treinamento Hikrobot | A2 Vision Experts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="notes.css" />
+    <link rel="stylesheet" href="cover.css" />
+    <link rel="stylesheet" href="cover-overrides.css" />
+    <link rel="stylesheet" href="deck.css" />
+    <link rel="stylesheet" href="lesson.css" />
+    <link rel="stylesheet" href="css/graphify-theme.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
+    ></script>
+    <script defer src="assets-manifest.js"></script>
+    <script defer src="js/graphify-init.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="progress-track" aria-hidden="true">
+        <span id="progress"></span>
+      </div>
+      <header class="topbar">
+        <a
+          class="brand"
+          href="#slide-1"
+          aria-label="A2 Vision Experts, ir para o primeiro slide"
+          ><span class="brand-mark">A2</span
+          ><span class="brand-name">VISION<br /><b>EXPERTS</b></span></a
+        >
+        <div class="training-label">
+          TREINAMENTO HIKROBOT <span>/</span> VISÃO INDUSTRIAL
+        </div>
+        <div class="top-actions">
+          <button
+            class="icon-button"
+            data-action="overview"
+            aria-label="Abrir visão geral"
+            title="Visão geral (O)"
+          >
+            ◫</button
+          ><button
+            class="icon-button"
+            data-action="notes"
+            aria-label="Abrir notas do apresentador"
+            title="Notas (N)"
+          >
+            ▤</button
+          ><button
+            class="icon-button"
+            data-action="fullscreen"
+            aria-label="Ativar tela cheia"
+            title="Tela cheia (F)"
+          >
+            ⛶
+          </button>
+        </div>
+      </header>
+      <main id="presentation" aria-live="polite">
+        <section
+          class="slide cover-slide is-active"
+          id="slide-1"
+          data-slide="1"
+          data-slide-id="slide-1"
+          data-part="1"
+          aria-label="Slide 1 de 28"
+        >
+          <div class="cover-content">
+            <div class="cover-copy">
+              <div class="eyebrow cover-eyebrow">
+                01 / TREINAMENTO HIKROBOT
+                <span class="eyebrow-line"></span> ABERTURA
+              </div>
+              <div class="part-badge">
+                <span>PARTE 1</span><b>INTRODUÇÃO</b>
+              </div>
+              <h1 class="cover-title">
+                TREINAMENTO SISTEMA DE VISÃO <em>HIKROBOT</em>
+              </h1>
+              <p class="cover-subtitle">VisionMaster e SCMVS</p>
+              <p class="cover-context">
+                Apostila técnica para técnicos, engenheiros e operadores
+              </p>
+              <div class="cover-section">
+                <span>PARTE 1 – INTRODUÇÃO AOS SISTEMAS DE VISÃO HIKROBOT</span
+                ><i></i>
+              </div>
+              <ul class="cover-topics">
+                <li>Visão geral do VisionMaster e do SCMVS.</li>
+                <li>Arquitetura de um sistema de visão industrial.</li>
+                <li>Interface, fluxo de operadores e ferramentas.</li>
+                <li>Configuração de sensores no SCMVS.</li>
+                <li>I/O, comunicação e integração com PLC.</li>
+              </ul>
+              <p class="cover-disclaimer">
+                Material de treinamento. Não substitui o manual oficial.
+              </p>
+              <button
+                class="study-flashcard cover-flashcard"
+                type="button"
+                data-flashcard
+                aria-pressed="false"
+              >
+                <span class="study-flashcard__face study-flashcard__front">
+                  <small>TOQUE PARA REVELAR</small>
+                  <strong>O que este treinamento conecta?</strong>
+                </span>
+                <span class="study-flashcard__face study-flashcard__back">
+                  Imagem, inspeção, decisão e comunicação.
+                </span>
+              </button>
+            </div>
+            <div class="cover-visual">
+              <!-- Imagens e status: ver images-map.json -->
+              <div
+                class="cover-placeholder cover-image"
+                data-image-key="cover.capa-hikrobot"
+              >
+                <picture data-image-key="cover.capa-hikrobot">
+                  <img
+                    src="Imagens/capa-hikrobot.png"
+                    alt="Capa Hikrobot com interfaces SCMVS e VisionMaster"
+                    data-image-key="cover.capa-hikrobot"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+              <div class="cover-visual-label">
+                <span>A2 / INDUSTRIAL VISION</span><b>01—28</b>
+              </div>
+            </div>
+          </div>
+          <aside class="speaker-notes">
+            <b>NOTAS DO APRESENTADOR</b>
+            <p>
+              Apresente o treinamento como uma introdução aos sistemas de visão
+              Hikrobot.<br />Explique que os próximos slides percorrem quatro
+              partes em uma sequência de estudo.<br />Antecipe os temas:
+              VisionMaster, SCMVS, integração e práticas.<br />Use esta capa
+              para alinhar o público e o objetivo antes dos roteiros
+              técnicos.<br />Material de treinamento: consulte sempre o manual
+              oficial para confirmação.
+            </p>
+            <button class="notes-roteiro-button" data-action="roteiro">
+              Abrir roteiro
+            </button>
+          </aside>
+        </section>
+        <section
+          class="slide lesson-slide"
+          id="slide-2"
+          data-slide="2"
+          data-slide-id="slide-2"
+          data-part="1"
+          aria-label="Slide 2 de 28"
+        >
+          <div class="lesson-content">
+            <div class="eyebrow">
+              02 / PARTE 1 <span class="eyebrow-line"></span> INTRODUÇÃO
+            </div>
+            <div class="lesson-heading">
+              <div>
+                <span class="lesson-kicker">MAPA DA APRENDIZAGEM</span>
+                <h1>Introdução aos sistemas de visão Hikrobot</h1>
+                <p class="subtitle">O que vamos aprender nesta parte</p>
+              </div>
+              <div class="lesson-objective">
+                <span>◎ OBJETIVO</span>Identificar os objetivos e a estrutura da
+                Parte 1.
+              </div>
+            </div>
+            <div class="lesson-columns">
+              <div class="learning-map" aria-label="Temas desta parte">
+                <div class="learning-map__line" aria-hidden="true"></div>
+                <article class="learning-node">
+                  <span>01</span><b>VisionMaster<br />e SCMVS</b>
+                </article>
+                <article class="learning-node">
+                  <span>02</span><b>Arquitetura<br />de visão</b>
+                </article>
+                <article class="learning-node">
+                  <span>03</span><b>Interface<br />e operadores</b>
+                </article>
+                <article class="learning-node">
+                  <span>04</span><b>Sensores<br />inteligentes</b>
+                </article>
+                <article class="learning-node">
+                  <span>05</span><b>I/O e<br />integração</b>
+                </article>
+                <p class="learning-map__caption">
+                  DO SENSOR AO RESULTADO OK/NG
+                </p>
+              </div>
+              <div class="lesson-study">
+                <button
+                  class="study-flashcard"
+                  type="button"
+                  data-flashcard
+                  aria-pressed="false"
+                >
+                  <span class="study-flashcard__face study-flashcard__front"
+                    ><small>FLASHCARD · CLIQUE PARA VIRAR</small
+                    ><strong
+                      >Qual a diferença entre as plataformas?</strong
+                    ></span
+                  >
+                  <span class="study-flashcard__face study-flashcard__back"
+                    >VisionMaster: plataforma gráfica de aplicações de visão.<br />SCMVS:
+                    cliente para sensores inteligentes compatíveis.</span
+                  >
+                </button>
+                <div class="quick-quiz" data-quiz>
+                  <div class="quick-quiz__heading">
+                    <span>CHECKPOINT</span
+                    ><b
+                      >Qual plataforma é descrita como cliente para sensores
+                      inteligentes compatíveis?</b
+                    >
+                  </div>
+                  <div class="quick-quiz__choices">
+                    <button
+                      type="button"
+                      data-correct="false"
+                      data-explain="Essa descrição corresponde ao SCMVS."
+                    >
+                      VisionMaster</button
+                    ><button
+                      type="button"
+                      data-correct="true"
+                      data-explain="Correto: o SCMVS é descrito como cliente para sensores inteligentes compatíveis."
+                    >
+                      SCMVS
+                    </button>
+                  </div>
+                  <p class="quick-quiz__feedback" aria-live="polite">
+                    Escolha uma resposta para conferir.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="speaker-notes">
+            <b>NOTAS DO APRESENTADOR</b>
+            <p>
+              Apresente os objetivos da Parte 1 antes dos detalhes técnicos.<br />Explique
+              que o percurso vai do sensor à decisão de processo.<br />Diferencie
+              o papel introdutório do VisionMaster e do SCMVS.<br />Relacione os
+              temas aos módulos seguintes.
+            </p>
+            <p>
+              <strong>Pergunta:</strong> Qual a diferença entre câmera
+              inteligente e controlador de visão?
+            </p>
+            <button class="notes-roteiro-button" data-action="roteiro">
+              Ler Material de Apoio
+            </button>
+          </aside>
+        </section>
+        <section
+          class="slide lesson-slide"
+          id="slide-3"
+          data-slide="3"
+          data-slide-id="slide-3"
+          data-part="1"
+          aria-label="Slide 3 de 28"
+        >
+          <div class="lesson-content">
+            <div class="eyebrow">
+              03 / PARTE 1 <span class="eyebrow-line"></span> VISÃO INDUSTRIAL
+            </div>
+            <div class="lesson-heading">
+              <div>
+                <span class="lesson-kicker"
+                  >DA IMAGEM À DECISÃO DE PROCESSO</span
+                >
+                <h1>O que é visão computacional industrial</h1>
+                <p class="subtitle">
+                  Uma inspeção transforma uma imagem em uma decisão útil ao
+                  processo.
+                </p>
+              </div>
+              <div class="lesson-objective">
+                <span>◎ OBJETIVO</span>Descrever as etapas de uma inspeção por
+                visão.
+              </div>
+            </div>
+            <div class="process-panel">
+              <div
+                class="process-diagram"
+                id="inspection-flow"
+                role="img"
+                aria-label="Fluxo de inspeção: aquisição, formação da imagem, pré-processamento e localização, inspeção e julgamento, comunicação"
+              ></div>
+              <div
+                class="process-detail"
+                id="process-detail"
+                aria-live="polite"
+              >
+                <span>EXPLORE O FLUXO</span><strong>Selecione uma etapa</strong>
+                <p>
+                  O destaque explica o papel de cada etapa, sem substituir a
+                  especificação do sistema.
+                </p>
+              </div>
+            </div>
+            <div class="lesson-bottom-grid">
+              <div class="principle-callout">
+                <span>PRINCÍPIO DE INSPEÇÃO</span
+                ><strong
+                  >A qualidade começa na imagem, não na ferramenta.</strong
+                ><small
+                  >Requisito de qualidade → imagem adequada → ferramenta →
+                  resultado</small
+                >
+              </div>
+              <div class="quick-quiz" data-quiz>
+                <div class="quick-quiz__heading">
+                  <span>CHECKPOINT</span
+                  ><b
+                    >Qual elemento é citado junto à lente na formação da
+                    imagem?</b
+                  >
+                </div>
+                <div class="quick-quiz__choices">
+                  <button
+                    type="button"
+                    data-correct="false"
+                    data-explain="A escolha da ferramenta ocorre depois que a imagem foi formada."
+                  >
+                    Ferramenta de inspeção</button
+                  ><button
+                    type="button"
+                    data-correct="true"
+                    data-explain="Correto: a formação da imagem considera lente e iluminação."
+                  >
+                    Iluminação
+                  </button>
+                </div>
+                <p class="quick-quiz__feedback" aria-live="polite">
+                  Escolha uma resposta para conferir.
+                </p>
+              </div>
+            </div>
+          </div>
+          <aside class="speaker-notes">
+            <b>NOTAS DO APRESENTADOR</b>
+            <p>
+              Explique a sequência desde a aquisição até a comunicação.<br />Relacione
+              lente e iluminação à formação da imagem.<br />Mostre que
+              localização e pré-processamento antecedem a inspeção.<br />Conecte
+              o julgamento OK/NG à comunicação do resultado.
+            </p>
+            <p>
+              <strong>Pergunta:</strong> Por que a iluminação é tão importante
+              quanto a câmera?
+            </p>
+            <button class="notes-roteiro-button" data-action="roteiro">
+              Ler Material de Apoio
+            </button>
+          </aside>
+        </section>
+        <section
+          class="slide lesson-slide"
+          id="slide-4"
+          data-slide="4"
+          data-slide-id="slide-4"
+          data-part="1"
+          aria-label="Slide 4 de 28"
+        >
+          <div class="lesson-content">
+            <div class="eyebrow">
+              04 / PARTE 1 <span class="eyebrow-line"></span> PORTFÓLIO
+            </div>
+            <div class="lesson-heading">
+              <div>
+                <span class="lesson-kicker">FAMÍLIAS DE PRODUTOS</span>
+                <h1>Posicionamento da Hikrobot e famílias de produtos</h1>
+                <p class="subtitle">
+                  Câmeras, sensores, leitores, controladores e iluminação
+                </p>
+              </div>
+              <div class="lesson-objective">
+                <span>◎ OBJETIVO</span>Reconhecer as principais famílias de
+                produtos.
+              </div>
+            </div>
+            <div class="product-learning-grid">
+              <div
+                class="product-mosaic"
+                aria-label="Famílias de produtos citadas no treinamento"
+              >
+                <button
+                  class="product-card"
+                  type="button"
+                  data-flashcard
+                  aria-pressed="false"
+                >
+                  <span class="product-card__inner"
+                    ><span class="product-card__front"
+                      ><i>01</i><b>Câmeras</b><small>ÁREA · LINHA</small></span
+                    ><span class="product-card__back"
+                      >Famílias citadas: câmeras de área e câmeras de
+                      linha.</span
+                    ></span
+                  >
+                </button>
+                <button
+                  class="product-card"
+                  type="button"
+                  data-flashcard
+                  aria-pressed="false"
+                >
+                  <span class="product-card__inner"
+                    ><span class="product-card__front"
+                      ><i>02</i><b>Smart vision</b
+                      ><small>CÂMERAS · 3D</small></span
+                    ><span class="product-card__back"
+                      >Famílias citadas: câmeras inteligentes e sensores
+                      3D.</span
+                    ></span
+                  >
+                </button>
+                <button
+                  class="product-card"
+                  type="button"
+                  data-flashcard
+                  aria-pressed="false"
+                >
+                  <span class="product-card__inner"
+                    ><span class="product-card__front"
+                      ><i>03</i><b>Leitores</b
+                      ><small>FIXOS · PORTÁTEIS</small></span
+                    ><span class="product-card__back"
+                      >Famílias citadas: leitores fixos e portáteis de
+                      código.</span
+                    ></span
+                  >
+                </button>
+                <button
+                  class="product-card"
+                  type="button"
+                  data-flashcard
+                  aria-pressed="false"
+                >
+                  <span class="product-card__inner"
+                    ><span class="product-card__front"
+                      ><i>04</i><b>Controladores</b><small>VISÃO</small></span
+                    ><span class="product-card__back"
+                      >A família de controladores de visão consta no escopo
+                      introdutório.</span
+                    ></span
+                  >
+                </button>
+                <button
+                  class="product-card"
+                  type="button"
+                  data-flashcard
+                  aria-pressed="false"
+                >
+                  <span class="product-card__inner"
+                    ><span class="product-card__front"
+                      ><i>05</i><b>Óptica e luz</b
+                      ><small>LENTES · ILUMINAÇÃO</small></span
+                    ><span class="product-card__back"
+                      >Famílias citadas: lentes e iluminação.</span
+                    ></span
+                  >
+                </button>
+              </div>
+              <div class="product-side">
+                <div class="principle-callout">
+                  <span>COMPATIBILIDADE</span
+                  ><strong
+                    >A família comercial não determina sozinha a compatibilidade
+                    com o software.</strong
+                  ><small
+                    >Confirmar modelo, firmware e compatibilidade antes de
+                    programar.</small
+                  >
+                </div>
+                <div class="quick-quiz" data-quiz>
+                  <div class="quick-quiz__heading">
+                    <span>CHECKPOINT</span
+                    ><b
+                      >Qual alternativa contém somente famílias listadas nesta
+                      introdução?</b
+                    >
+                  </div>
+                  <div class="quick-quiz__choices">
+                    <button
+                      type="button"
+                      data-correct="false"
+                      data-explain="Essa é apenas parte das famílias citadas; a lista também inclui sensores 3D, leitores, controladores e iluminação."
+                    >
+                      Câmeras e lentes (lista parcial)</button
+                    ><button
+                      type="button"
+                      data-correct="true"
+                      data-explain="Correto: câmeras, sensores 3D, leitores, controladores, lentes e iluminação constam na lista fornecida."
+                    >
+                      Câmeras, sensores 3D, leitores e iluminação
+                    </button>
+                  </div>
+                  <p class="quick-quiz__feedback" aria-live="polite">
+                    Escolha uma resposta para conferir.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="speaker-notes">
+            <b>NOTAS DO APRESENTADOR</b>
+            <p>
+              Apresente somente as famílias listadas no material
+              introdutório.<br />Não infira compatibilidade pela categoria
+              comercial.<br />Peça que a turma observe o modelo e o firmware do
+              equipamento.<br />Consulte a documentação oficial antes de
+              recomendar configurações.
+            </p>
+            <p>
+              <strong>Pergunta:</strong> Quando avaliar câmera de linha em vez
+              de câmera de área?
+            </p>
+            <button class="notes-roteiro-button" data-action="roteiro">
+              Ler Material de Apoio
+            </button>
+          </aside>
+        </section>
+      </main>
+      <footer class="controls">
+        <div class="footer-meta">
+          <span>A2 VISION EXPERTS | TREINAMENTO HIKROBOT</span
+          ><span class="keyboard-hint"
+            >← → navegar &nbsp; N notas &nbsp; O overview &nbsp; P partes &nbsp;
+            F tela cheia</span
+          >
+        </div>
+        <div class="nav-controls">
+          <button data-action="prev" aria-label="Slide anterior">
+            ← <span>Anterior</span></button
+          ><span id="counter">Slide 1 de 28</span
+          ><button data-action="next" aria-label="Próximo slide">
+            <span>Próximo</span> →
+          </button>
+        </div>
+      </footer>
+    </div>
+    <div class="overlay" id="overview" aria-hidden="true">
+      <div class="overlay-card">
+        <div class="overlay-heading">
+          <div>
+            <span class="eyebrow">ÍNDICE DE ESTUDO</span>
+            <h2>28 posições de treinamento</h2>
+          </div>
+          <button
+            class="close-button"
+            data-action="overview"
+            aria-label="Fechar visão geral"
+          >
+            ×
+          </button>
+        </div>
+        <div class="part-filters" role="group" aria-label="Filtrar por parte">
+          <button class="is-active" data-part-filter="all">Todas</button
+          ><button data-part-filter="1">Parte 1</button
+          ><button data-part-filter="2">Parte 2</button
+          ><button data-part-filter="3">Parte 3</button
+          ><button data-part-filter="4">Parte 4</button>
+        </div>
+        <div class="overview-grid" id="overview-grid"></div>
+      </div>
+    </div>
+    <div class="part-menu" id="part-menu" aria-hidden="true">
+      <div class="part-menu-heading">
+        <span>IR PARA PARTE</span
+        ><button data-action="parts-close" aria-label="Fechar menu de partes">
+          ×
+        </button>
+      </div>
+      <button data-part-jump="1">
+        <b>01</b> Introdução <small>Slides 1–4</small></button
+      ><button data-part-jump="2">
+        <b>02</b> VisionMaster <small>Slides 5–14</small></button
+      ><button data-part-jump="3">
+        <b>03</b> SCMVS <small>Slides 15–23</small></button
+      ><button data-part-jump="4">
+        <b>04</b> Integração e práticas <small>Slides 24–28</small>
+      </button>
+    </div>
+    <div class="mobile-note-backdrop" data-action="notes"></div>
+  </body>
+</html>

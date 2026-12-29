@@ -1,0 +1,52 @@
+.graphify-svg {
+  display: block;
+  width: 100%;
+  min-height: 180px;
+  overflow: visible;
+}
+
+.graphify-edge {
+  fill: none;
+  stroke: #4da3ff;
+  stroke-dasharray: 100;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.graphify-arrow {
+  fill: #0057b8;
+}
+
+.graphify-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.graphify-node-box {
+  fill: #ffffff;
+  stroke: #0057b8;
+  stroke-width: 2;
+}
+
+.graphify-node-label,
+.graphify-label {
+  fill: #0b1f3a;
+  font:
+    500 13px 'DM Mono',
+    monospace;
+}
+
+.graphify-fallback {
+  border: 1px dashed #91aec8;
+  color: #6b7280;
+  padding: 1rem;
+  font:
+    0.75rem 'DM Mono',
+    monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graphify-edge {
+    stroke-dasharray: none;
+  }
+}

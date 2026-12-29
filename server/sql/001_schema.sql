@@ -1,0 +1,23 @@
+create extension if not exists pgcrypto;
+
+do $$ begin create type app_role as enum ('professor', 'aluno'); exception when duplicate_object then null; end $$;
+
+create table if not exists users (id uuid primary key default gen_random_uuid(), username text, email text unique, password_hash text not null, role app_role not null default 'aluno', display_name text, active boolean not null default true, force_password_change boolean not null default false, session_version integer not null default 0, created_at timestamptz not null default now());
+alter table users add column if not exists username text;
+alter table users alter column email drop not null;
+alter table users add column if not exists active boolean not null default true;
+alter table users add column if not exists force_password_change boolean not null default false;
+alter table users add column if not exists session_version integer not null default 0;
+create table if not exists courses (id uuid primary key default gen_random_uuid(), title text not null, slug text not null unique, description text, slide_count integer not null default 0 check (slide_count >= 0));
+create table if not exists classes (id uuid primary key default gen_random_uuid(), course_id uuid not null references courses(id) on delete cascade, professor_id uuid not null references users(id) on delete restrict, name text not null);
+create table if not exists class_members (class_id uuid not null references classes(id) on delete cascade, student_id uuid not null references users(id) on delete cascade, joined_at timestamptz not null default now(), primary key (class_id, student_id));
+create table if not exists slides (id uuid primary key default gen_random_uuid(), course_id uuid not null references courses(id) on delete cascade, slide_number integer not null check (slide_number > 0), title text not null, technical_theme text, unique(course_id, slide_number));
+create table if not exists student_progress (id uuid primary key default gen_random_uuid(), student_id uuid not null references users(id) on delete cascade, slide_id uuid not null references slides(id) on delete cascade, study_gate_completed boolean not null default false, completed_at timestamptz, last_activity_at timestamptz not null default now(), unique(student_id, slide_id));
+create table if not exists quizzes (id uuid primary key default gen_random_uuid(), course_id uuid not null references courses(id) on delete cascade, slide_id uuid references slides(id) on delete set null, title text not null, final_quiz boolean not null default false, stable_key text unique);
+create table if not exists quiz_questions (id uuid primary key default gen_random_uuid(), quiz_id uuid not null references quizzes(id) on delete cascade, prompt text not null, technical_theme text, position integer not null check (position > 0), options jsonb not null, correct_option integer not null check (correct_option >= 0), stable_key text unique, unique(quiz_id, position));
+create table if not exists quiz_attempts (id uuid primary key default gen_random_uuid(), quiz_id uuid not null references quizzes(id) on delete cascade, student_id uuid not null references users(id) on delete cascade, submission_key text not null, score numeric(5,2) not null check(score between 0 and 100), passed boolean generated always as (score >= 70) stored, question_count integer not null check(question_count > 0), attempt_number integer not null check(attempt_number > 0), completed_at timestamptz not null default now(), unique(student_id, quiz_id, submission_key), unique(student_id, quiz_id, attempt_number));
+create table if not exists quiz_answers (id uuid primary key default gen_random_uuid(), attempt_id uuid not null references quiz_attempts(id) on delete cascade, question_id uuid not null references quiz_questions(id) on delete restrict, selected_option integer not null check(selected_option >= 0), is_correct boolean not null, answered_at timestamptz not null default now(), unique(attempt_id, question_id));
+create table if not exists certificates (id uuid primary key default gen_random_uuid(), course_id uuid not null references courses(id) on delete cascade, student_id uuid not null references users(id) on delete cascade, certificate_code text unique, status text not null default 'issued' check(status in ('issued','revoked')), issued_at timestamptz, completed_at timestamptz, certificate_path text, unique(course_id, student_id));
+create index if not exists attempts_student_quiz_idx on quiz_attempts(student_id, quiz_id, completed_at desc);
+create index if not exists members_student_idx on class_members(student_id);
+create index if not exists progress_student_idx on student_progress(student_id);

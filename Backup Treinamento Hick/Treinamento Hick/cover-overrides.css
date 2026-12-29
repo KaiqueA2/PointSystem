@@ -1,0 +1,21 @@
+body.notes-open .cover-slide .speaker-notes {
+  display: block;
+}
+.cover-mini {
+  background: linear-gradient(145deg, #b9cdd9, #edf3f5);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  color: var(--blue);
+}
+.cover-mini:after {
+  display: none;
+}
+.cover-mini strong {
+  font: 600 16px var(--display);
+  letter-spacing: 1px;
+}
+.cover-mini small {
+  font: 10px var(--mono);
+}

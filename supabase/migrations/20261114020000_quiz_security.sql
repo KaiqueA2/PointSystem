@@ -1,0 +1,11 @@
+alter table public.quizzes add column if not exists stable_key text;
+alter table public.quiz_questions add column if not exists stable_key text;
+alter table public.quiz_questions add column if not exists explanation text;
+alter table public.quiz_attempts add column if not exists question_count integer not null default 0 check (question_count >= 0);
+alter table public.quiz_attempts add column if not exists attempt_number integer not null default 1 check (attempt_number > 0);
+create unique index if not exists quizzes_stable_key_uidx on public.quizzes(stable_key) where stable_key is not null;
+create unique index if not exists quiz_questions_stable_key_uidx on public.quiz_questions(stable_key) where stable_key is not null;
+drop policy if exists questions_select_authenticated on public.quiz_questions;
+create policy quiz_questions_professor_select on public.quiz_questions for select to authenticated using (public.is_professor());
+revoke update, delete on public.quiz_attempts from authenticated;
+revoke update, delete on public.quiz_answers from authenticated;

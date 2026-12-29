@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: hikrobot-a2-postgres:16-0.1.0
+    build:
+      context: ./server
+      dockerfile: Dockerfile.postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hikrobot
+      POSTGRES_USER: hikrobot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes:
+      - ${POSTGRES_HOST_PATH:?set POSTGRES_HOST_PATH}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hikrobot -d hikrobot"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+  api:
+    image: hikrobot-a2-api:0.1.0
+    build: ./server
+    restart: unless-stopped
+    environment:
+      PORT: 3001
+      DATABASE_URL: postgresql://hikrobot:${POSTGRES_PASSWORD}@postgres:5432/hikrobot
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET}
+      APP_ORIGIN: ${APP_ORIGIN:?set APP_ORIGIN}
+      BOOTSTRAP_SECRET: ${BOOTSTRAP_SECRET:?set BOOTSTRAP_SECRET for first-professor bootstrap}
+      CERTIFICATE_DIR: /var/lib/hikrobot/certificates
+      NODE_ENV: production
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - ${CERTIFICATE_HOST_PATH:?set CERTIFICATE_HOST_PATH}:/var/lib/hikrobot/certificates
+    networks: [internal]
+  frontend:
+    image: hikrobot-a2-frontend:0.1.0
+    build: .
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:80"
+    networks: [internal]
+networks:
+  internal:
+    driver: bridge

@@ -1,0 +1,11 @@
+export const content = { slide: 12, 
+    title: 'Presença, cor e defeitos', 
+    subtitle: 'Inspeção orientada ao requisito', 
+    topics: ['Verificar presença, comparar cor e detectar defeitos.'], 
+    cards: [{ id: 'ferramenta', front: 'Presença, cor e defeitos?', 
+        back: 'Escolher ferramenta pelo tipo de evidência.' }], 
+        quiz: { question: 'Qual o foco?', 
+            options: [{ label: 'Configuração correta', correct: true }, 
+                { label: 'Ação irrelevante', correct: false }], 
+                correctIndex: 0 }, 
+                gate: { required: ['ferramenta'] } };
