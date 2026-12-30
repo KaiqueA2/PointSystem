@@ -265,7 +265,7 @@ app.post('/api/bootstrap/professor', async (request, response, next) => {
     await client.query('select pg_advisory_xact_lock(hashtext($1))', ['hikrobot-first-professor']);
     if ((await client.query("select 1 from users where role = 'professor' limit 1")).rowCount) { await client.query('rollback'); return sendError(response, 409, 'Bootstrap já encerrado.'); }
     const hash = await bcrypt.hash(password, 12);
-    const user = (await client.query("insert into users (username, email, password_hash, role, display_name) values ($1, $2, $3, 'professor', $4) returning id, username, email, role, display_name, active, force_password_change", [username, email, hash, displayName?.trim() || null])).rows[0];
+    const user = (await client.query("insert into users (username, email, password_hash, role, display_name, force_password_change) values ($1, $2, $3, 'professor', $4, true) returning id, username, email, role, display_name, active, force_password_change", [username, email, hash, displayName?.trim() || null])).rows[0];
     await client.query('commit');
     response.status(201).json({ user: publicUser(user) });
   } catch (error) { await client.query('rollback'); if (error.code === '23505') return sendError(response, 409, 'Usuário ou e-mail já cadastrado.'); next(error); } finally { client.release(); }

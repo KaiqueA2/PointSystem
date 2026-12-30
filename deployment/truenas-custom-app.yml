@@ -1,9 +1,9 @@
 # PROPOSTA NÃO EXECUTADA
-# Tags locais; construa as imagens na mesma instância Docker antes de instalar.
+# Imagens GHCR; atualize as tags para uma versão publicada pelo workflow.
 # Pull policy e compatibilidade de depends_on dependem de validação no SCALE 25.10.
 services:
   frontend:
-    image: hikrobot-a2-frontend:0.1.0
+    image: ghcr.io/kaiquea2/hikrobot-a2-vision-experts-frontend:0.1.0
     restart: unless-stopped
     depends_on:
       api:
@@ -14,7 +14,7 @@ services:
       - internal
 
   api:
-    image: hikrobot-a2-api:0.1.0
+    image: ghcr.io/kaiquea2/hikrobot-a2-vision-experts-api:0.1.0
     restart: unless-stopped
     environment:
       PORT: "3001"
@@ -43,7 +43,7 @@ services:
       - internal
 
   postgres:
-    image: hikrobot-a2-postgres:16-0.1.0
+    image: ghcr.io/kaiquea2/hikrobot-a2-vision-experts-postgres:16-0.1.0
     restart: unless-stopped
     environment:
       POSTGRES_DB: "hikrobot"

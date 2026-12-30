@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            server/package-lock.json
+
+      - name: Install frontend deps
+        run: npm ci
+
+      - name: Syntax check server
+        run: |
+          node --check server/src/server.js
+          node --check server/src/accountUtils.js
+          node --check server/src/data.js
+
+      - name: Run tests
+        run: node --test tests/*.test.js server/test/*.test.js
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build Docker images (validation only)
+        run: |
+          docker build -t hikrobot-a2-frontend:ci .
+          docker build -t hikrobot-a2-api:ci ./server
+          docker build -t hikrobot-a2-postgres:ci -f Dockerfile.postgres ./server
