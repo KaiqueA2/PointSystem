@@ -45,7 +45,7 @@ jobs:
         run: |
           docker build -t hikrobot-a2-frontend:ci .
           docker build -t hikrobot-a2-api:ci ./server
-          docker build -t hikrobot-a2-postgres:ci -f Dockerfile.postgres ./server
+          docker build -t hikrobot-a2-postgres:ci -f ./server/Dockerfile.postgres .
 
   publish:
     runs-on: ubuntu-latest
